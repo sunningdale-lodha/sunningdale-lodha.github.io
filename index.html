@@ -8,158 +8,223 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
   :root {
-    --title: #1F5F7C;
-    --accent: #2898C4;
-    --sub: #7BC2DE;
-    --text: #000000;
-    --line: #D9D9D9;
-    --muted: #5A5A5A;
+    --gold: #F2C462;      /* logo yellow */
+    --gold-dark: #A8741A; /* deeper shade */
+    --gold-soft: #FDF6E6;
+    --text: #1A1A1A;
+    --muted: #5E5E5E;
+    --line: #ECE6DA;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: #FFFFFF;
-    color: var(--text);
-    font-family: -apple-system, "Pretendard", "Noto Sans KR", system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
+  body { margin: 0; color: var(--text); background: #FFFFFF;
+    font-family: -apple-system, "Pretendard", "Noto Sans KR", system-ui, sans-serif; font-size: 15px; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* top bar */
+  .topbar { background: var(--gold-dark); color: #FFF; font-size: 12.5px; }
+  .topbar .wrap { display: flex; justify-content: space-between; gap: 12px; padding: 8px 20px; flex-wrap: wrap; }
+  .topbar span + span { margin-left: 18px; }
+
+  /* header */
+  header { background: #FFF; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 52px; height: 52px; }
+  .brand b { display: block; font-size: 17px; }
+  .brand small { color: var(--muted); font-size: 12px; }
+  nav { display: flex; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
+  nav a:hover { color: var(--gold-dark); }
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 4px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+  .btn-dark { background: var(--gold-dark); color: #FFF; }
+  .btn-dark:hover { background: #8E6113; }
+  .btn-gold { background: var(--gold); color: #1A1A1A; }
+  .btn-gold:hover { background: #E9B64A; }
+
+  /* hero */
+  .hero { position: relative; color: #FFF; overflow: hidden;
+    background: linear-gradient(100deg, rgba(40,28,6,.88) 0%, rgba(40,28,6,.55) 55%, rgba(40,28,6,.25) 100%), linear-gradient(180deg, #C9962E, #7A5410); }
+  .hero .wrap { position: relative; z-index: 2; padding: 90px 20px 100px; }
+  .hero .script { color: var(--gold); font-style: italic; font-size: 17px; margin: 0 0 10px; }
+  .hero h1 { font-size: 48px; line-height: 1.15; margin: 0 0 16px; max-width: 620px; }
+  .hero p { max-width: 520px; margin: 0 0 28px; color: #F3EBDD; }
+  .hero .btn + .btn { margin-left: 10px; }
+  .hero svg.towers { position: absolute; right: 4%; bottom: 0; height: 100%; max-height: 420px; z-index: 1; opacity: .9; }
+
+  /* section titles */
+  section { padding: 70px 0; }
+  .center { text-align: center; }
+  .script { color: var(--gold-dark); font-style: italic; font-size: 16px; margin: 0 0 6px; }
+  h2 { font-size: 32px; margin: 0 0 36px; }
+
+  /* cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card { background: #FFF; border: 1px solid var(--line); border-radius: 6px; padding: 34px 26px; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+  .card .icon { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: var(--gold-soft); display: flex; align-items: center; justify-content: center; }
+  .card h3 { font-size: 18px; margin: 0 0 8px; }
+  .card p { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+
+  /* info blocks */
+  .soft { background: var(--gold-soft); }
+  .rows { max-width: 820px; margin: 0 auto; }
+  .row { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row .k { flex: 0 0 150px; color: var(--gold-dark); font-weight: 700; font-size: 14px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 3px; margin-left: 8px; vertical-align: 2px; }
+  .tag.open { background: var(--gold); color: #1A1A1A; }
+  .tag.done { background: #E9E4DA; color: var(--muted); }
+
+  footer { background: #2B2110; color: #CFC4AE; font-size: 13px; }
+  footer .wrap { padding: 26px 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  footer b { color: var(--gold); }
+
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .hero h1 { font-size: 34px; }
+    .hero svg.towers { opacity: .25; }
+    .row { flex-direction: column; gap: 4px; }
+    .row .k { flex: none; }
   }
-  header {
-    border-bottom: 3px solid var(--title);
-    position: sticky; top: 0; background: #FFFFFF; z-index: 10;
-  }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
-  .brand { color: var(--title); font-weight: 700; font-size: 18px; text-decoration: none; display: flex; align-items: center; gap: 12px; }
-  .brand img { width: 48px; height: 48px; }
-  .brand small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
-  nav a { color: var(--title); text-decoration: none; margin-left: 18px; font-size: 14px; }
-  nav a:hover { color: var(--accent); }
-  .hero { background: var(--title); color: #FFFFFF; padding: 44px 0 36px; }
-  .hero .wrap { display: flex; align-items: center; gap: 28px; }
-  .hero-logo { width: 150px; height: 150px; flex: none; background: #FFFFFF; border-radius: 50%; padding: 4px; }
-  .hero h1 { margin: 0 0 6px; font-size: 28px; }
-  .hero p { margin: 0; color: #E6F3F9; }
-  section { padding: 36px 0; border-bottom: 1px solid var(--line); }
-  h2 { color: var(--title); font-size: 20px; margin: 0 0 16px; }
-  h3 { color: var(--title); font-size: 16px; margin: 20px 0 8px; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; }
-  th { background: var(--title); color: #FFFFFF; text-align: left; font-weight: 600; padding: 8px 10px; border: 1px solid #C8C8C8; }
-  td { padding: 8px 10px; border: 1px solid #C8C8C8; vertical-align: top; }
-  .label { color: var(--accent); font-weight: 600; }
-  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; }
-  .tag.done { border-color: var(--muted); color: var(--muted); }
-  .note { color: var(--muted); font-size: 13px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .card { border: 1px solid var(--line); border-top: 3px solid var(--sub); padding: 14px 16px; }
-  .card h3 { margin-top: 0; }
-  a { color: var(--accent); }
-  ol { padding-left: 22px; margin: 6px 0; }
-  footer { padding: 22px 0 40px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 640px) { nav a { margin: 0 14px 0 0; } .hero h1 { font-size: 22px; } .hero .wrap { flex-direction: column; text-align: center; } .hero-logo { width: 120px; height: 120px; } }
 </style>
 </head>
 <body>
 
+<div class="topbar">
+  <div class="wrap">
+    <div><span>Lodha Belmondo, Gahunje, Pune</span></div>
+    <div><span>HPM Helpdesk 9:00 AM – 6:00 PM IST</span></div>
+  </div>
+</div>
+
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="#top"><img src="assets/logo.png" alt="Sunningdale logo"><span>Sunningdale CHS Ltd - Lodha Belmondo<small>Gahunje, Pune</small></span></a>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="Sunningdale logo"><span><b>Sunningdale CHS Ltd</b><small>Lodha Belmondo</small></span></a>
     <nav>
+      <a href="#top">Home</a>
       <a href="#about">About</a>
       <a href="#notices">Notices</a>
-      <a href="#services">Resident Services</a>
+      <a href="#services">Services</a>
       <a href="#contact">Contact</a>
+      <a class="btn btn-dark" href="#notices">Latest Notices</a>
     </nav>
   </div>
 </header>
 
 <div class="hero" id="top">
+  <!-- simple two-tower illustration -->
+  <svg class="towers" viewBox="0 0 320 420" aria-hidden="true">
+    <circle cx="170" cy="150" r="110" fill="#F2C462" opacity=".35"/>
+    <g fill="#F2C462" opacity=".9">
+      <rect x="90" y="90" width="70" height="330" rx="2"/>
+      <rect x="175" y="60" width="70" height="360" rx="2"/>
+    </g>
+    <g fill="#7A5410" opacity=".55">
+      <rect x="102" y="110" width="12" height="16"/><rect x="122" y="110" width="12" height="16"/><rect x="142" y="110" width="8" height="16"/>
+      <rect x="102" y="140" width="12" height="16"/><rect x="122" y="140" width="12" height="16"/><rect x="142" y="140" width="8" height="16"/>
+      <rect x="102" y="170" width="12" height="16"/><rect x="122" y="170" width="12" height="16"/><rect x="142" y="170" width="8" height="16"/>
+      <rect x="102" y="200" width="12" height="16"/><rect x="122" y="200" width="12" height="16"/><rect x="142" y="200" width="8" height="16"/>
+      <rect x="102" y="230" width="12" height="16"/><rect x="122" y="230" width="12" height="16"/><rect x="142" y="230" width="8" height="16"/>
+      <rect x="102" y="260" width="12" height="16"/><rect x="122" y="260" width="12" height="16"/><rect x="142" y="260" width="8" height="16"/>
+      <rect x="102" y="290" width="12" height="16"/><rect x="122" y="290" width="12" height="16"/><rect x="142" y="290" width="8" height="16"/>
+      <rect x="102" y="320" width="12" height="16"/><rect x="122" y="320" width="12" height="16"/><rect x="142" y="320" width="8" height="16"/>
+      <rect x="187" y="80" width="12" height="16"/><rect x="207" y="80" width="12" height="16"/><rect x="227" y="80" width="8" height="16"/>
+      <rect x="187" y="110" width="12" height="16"/><rect x="207" y="110" width="12" height="16"/><rect x="227" y="110" width="8" height="16"/>
+      <rect x="187" y="140" width="12" height="16"/><rect x="207" y="140" width="12" height="16"/><rect x="227" y="140" width="8" height="16"/>
+      <rect x="187" y="170" width="12" height="16"/><rect x="207" y="170" width="12" height="16"/><rect x="227" y="170" width="8" height="16"/>
+      <rect x="187" y="200" width="12" height="16"/><rect x="207" y="200" width="12" height="16"/><rect x="227" y="200" width="8" height="16"/>
+      <rect x="187" y="230" width="12" height="16"/><rect x="207" y="230" width="12" height="16"/><rect x="227" y="230" width="8" height="16"/>
+      <rect x="187" y="260" width="12" height="16"/><rect x="207" y="260" width="12" height="16"/><rect x="227" y="260" width="8" height="16"/>
+      <rect x="187" y="290" width="12" height="16"/><rect x="207" y="290" width="12" height="16"/><rect x="227" y="290" width="8" height="16"/>
+      <rect x="187" y="320" width="12" height="16"/><rect x="207" y="320" width="12" height="16"/><rect x="227" y="320" width="8" height="16"/>
+    </g>
+  </svg>
   <div class="wrap">
-    <img class="hero-logo" src="assets/logo.png" alt="Sunningdale logo">
-    <div>
-    <h1>Sunningdale CHS Ltd - Lodha Belmondo</h1>
-    <p>Resident information — notices and services.</p>
-    </div>
+    <p class="script">Tower 29 &amp; Tower 30</p>
+    <h1>Sunningdale CHS Ltd<br>Lodha Belmondo</h1>
+    <p>Resident information for members — notices, services and helpdesk details in one place.</p>
+    <a class="btn btn-gold" href="#notices">Notices</a><a class="btn btn-dark" href="#services">Resident Services</a>
   </div>
 </div>
 
-<main class="wrap">
-
-  <section id="about">
-    <h2>About the Society</h2>
-    <table>
-      <tr><th style="width:28%">Item</th><th>Details</th></tr>
-      <tr><td>Society</td><td>Sunningdale CHS Ltd</td></tr>
-      <tr><td>Location</td><td>Lodha Belmondo, Gahunje, Pune</td></tr>
-      <tr><td>Towers</td><td>Tower 29 and Tower 30</td></tr>
-      <tr><td>Management</td><td>Society operations handed over from Lodha HPM to the Society in September 2026.</td></tr>
-      <tr><td>Managing Committee election</td><td>January 2027 — details will be announced to members.</td></tr>
-    </table>
-  </section>
-
-  <section id="notices">
-    <h2>Notices</h2>
-    <table>
-      <tr><th style="width:16%">Date</th><th>Notice</th><th style="width:14%">Status</th></tr>
-      <tr>
-        <td>2026.11.29</td>
-        <td><span class="label">Special General Body Meeting</span><br>
-          Held at the Main Club House. Members: refer to the notice and minutes shared through the Society.</td>
-        <td><span class="tag done">Held</span></td>
-      </tr>
-      <tr>
-        <td>2026.11.06</td>
-        <td><span class="label">Collection of Resident Emergency Key (REK)</span><br>
-          REK keys are held at the HPM Helpdesk. The flat owner must collect in person with ID proof. Inform the Helpdesk before the visit.</td>
-        <td><span class="tag">Open</span></td>
-      </tr>
-      <tr>
-        <td>2026.09</td>
-        <td><span class="label">Society operation handover</span><br>
-          Operations formally handed over by Lodha HPM to the Society.</td>
-        <td><span class="tag done">Done</span></td>
-      </tr>
-    </table>
-  </section>
-
-  <section id="services">
-    <h2>Resident Services</h2>
-    <div class="grid">
+<section class="center">
+  <div class="wrap">
+    <p class="script">For our residents</p>
+    <h2>How Can We Help</h2>
+    <div class="cards">
       <div class="card">
-        <h3>REK key and access cards</h3>
-        <p>Collect at the HPM Helpdesk. Owner in person, with ID proof. Inform the Helpdesk before the visit.</p>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A8741A" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 8h8M8 12h5"/></svg></div>
+        <h3>Society Notices</h3>
+        <p>Meetings, handover updates and key announcements for members.</p>
+        <a class="btn btn-dark" href="#notices">Read More</a>
       </div>
       <div class="card">
-        <h3>Occupant registration</h3>
-        <p>If a flat is company-owned or let out, inform the Society of the person authorised to occupy the flat.</p>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A8741A" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></svg></div>
+        <h3>Keys and Access</h3>
+        <p>REK key and access card collection at the HPM Helpdesk.</p>
+        <a class="btn btn-dark" href="#services">Read More</a>
       </div>
       <div class="card">
-        <h3>Tenant move-in</h3>
-        <p>Inform the Society and the Lodha Helpdesk before a tenant moves in. Submit a copy of the registered agreement to the Society.</p>
-      </div>
-      <div class="card">
-        <h3>Maintenance bills</h3>
-        <p>Bills are issued quarterly per flat. Send queries to the Society office.</p>
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A8741A" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Move-in and Occupancy</h3>
+        <p>Tenant move-in and occupant registration with the Society.</p>
+        <a class="btn btn-dark" href="#services">Read More</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <table>
-      <tr><th style="width:28%">Contact</th><th>Details</th></tr>
-      <tr><td>Society office</td><td>Contact details are shared with members through the Society.</td></tr>
-      <tr><td>Lodha HPM Helpdesk</td><td>Sample Country House, near Tower 21, on the road towards Tower 31<br>Hours: 9:00 AM – 6:00 PM IST</td></tr>
-    </table>
-  </section>
+<section class="soft" id="about">
+  <div class="wrap">
+    <div class="center"><p class="script">About</p><h2>The Society</h2></div>
+    <div class="rows">
+      <div class="row"><div class="k">Society</div><div>Sunningdale CHS Ltd</div></div>
+      <div class="row"><div class="k">Location</div><div>Lodha Belmondo, Gahunje, Pune</div></div>
+      <div class="row"><div class="k">Towers</div><div>Tower 29 and Tower 30</div></div>
+      <div class="row"><div class="k">Management</div><div>Society operations handed over from Lodha HPM to the Society in September 2026.</div></div>
+      <div class="row"><div class="k">Election</div><div>Managing Committee election in January 2027. Details will be announced to members.</div></div>
+    </div>
+  </div>
+</section>
 
-</main>
+<section id="notices">
+  <div class="wrap">
+    <div class="center"><p class="script">Updates</p><h2>Notices</h2></div>
+    <div class="rows">
+      <div class="row"><div class="k">2026.11.29</div><div><b>Special General Body Meeting</b><span class="tag done">Held</span><br>Held at the Main Club House. Members: refer to the notice and minutes shared through the Society.</div></div>
+      <div class="row"><div class="k">2026.11.06</div><div><b>Collection of Resident Emergency Key (REK)</b><span class="tag open">Open</span><br>REK keys are held at the HPM Helpdesk. The flat owner must collect in person with ID proof. Inform the Helpdesk before the visit.</div></div>
+      <div class="row"><div class="k">2026.09</div><div><b>Society operation handover</b><span class="tag done">Done</span><br>Operations formally handed over by Lodha HPM to the Society.</div></div>
+    </div>
+  </div>
+</section>
 
-<footer class="wrap">
-  Sunningdale CHS Ltd - Lodha Belmondo · Gahunje, Pune<br>
-  General information only. For official records, contact the Society office.<br>
-  Last updated 2026.12.01
+<section class="soft" id="services">
+  <div class="wrap">
+    <div class="center"><p class="script">Services</p><h2>Resident Services</h2></div>
+    <div class="rows">
+      <div class="row"><div class="k">REK key and cards</div><div>Collect at the HPM Helpdesk. Owner in person, with ID proof. Inform the Helpdesk before the visit.</div></div>
+      <div class="row"><div class="k">Occupant registration</div><div>If a flat is company-owned or let out, inform the Society of the person authorised to occupy the flat.</div></div>
+      <div class="row"><div class="k">Tenant move-in</div><div>Inform the Society and the Lodha Helpdesk before a tenant moves in. Submit a copy of the registered agreement to the Society.</div></div>
+      <div class="row"><div class="k">Maintenance bills</div><div>Bills are issued quarterly per flat. Send queries to the Society office.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="center"><p class="script">Get in touch</p><h2>Contact</h2></div>
+    <div class="rows">
+      <div class="row"><div class="k">Society office</div><div>Contact details are shared with members through the Society.</div></div>
+      <div class="row"><div class="k">HPM Helpdesk</div><div>Sample Country House, near Tower 21, on the road towards Tower 31<br>9:00 AM – 6:00 PM IST</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Sunningdale CHS Ltd</b> · Lodha Belmondo, Gahunje, Pune</div>
+    <div>General information only. Last updated 2026.12.01</div>
+  </div>
 </footer>
 
 </body>

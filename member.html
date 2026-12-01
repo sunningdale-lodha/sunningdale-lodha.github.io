@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member Area - Sunningdale CHS Ltd</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+  :root { --gold:#F2C462; --gold-dark:#A8741A; --gold-soft:#FDF6E6; --text:#1A1A1A; --muted:#5E5E5E; --line:#ECE6DA; }
+  * { box-sizing: border-box; }
+  body { margin:0; color:var(--text); background:#FFF; font-family:-apple-system,"Pretendard","Noto Sans KR",system-ui,sans-serif; font-size:14.5px; line-height:1.45; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  .topbar { background:var(--gold-dark); color:#FFF; font-size:12.5px; }
+  .topbar .wrap { padding:5px 20px; }
+  header { background:#FFF; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 20px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand img { width:44px; height:44px; }
+  .brand b { display:block; font-size:16px; line-height:1.2; }
+  .brand small { color:var(--muted); font-size:12px; }
+  .btn { display:inline-block; padding:7px 16px; border-radius:4px; font-size:13px; font-weight:700; border:0; cursor:pointer; font-family:inherit; }
+  .btn-dark { background:var(--gold-dark); color:#FFF; }
+  .btn-gold { background:var(--gold); color:#1A1A1A; }
+  .btn-line { background:#FFF; color:var(--gold-dark); border:1px solid var(--gold-dark); }
+  main { padding:28px 0 40px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  h2 { font-size:18px; margin:22px 0 10px; }
+  .muted { color:var(--muted); }
+  .box { border:1px solid var(--line); border-radius:6px; padding:18px; background:#FFF; box-shadow:0 6px 20px rgba(0,0,0,.04); }
+  .auth { max-width:420px; margin:0 auto; }
+  .tabs { display:flex; gap:6px; margin-bottom:14px; }
+  .tabs button { flex:1; padding:8px; border:1px solid var(--line); background:var(--gold-soft); border-radius:4px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .tabs button.on { background:var(--gold); border-color:var(--gold); }
+  label { display:block; font-size:13px; font-weight:600; margin:10px 0 3px; }
+  input, select, textarea { width:100%; padding:8px 10px; border:1px solid #D8D0BF; border-radius:4px; font:inherit; }
+  textarea { min-height:90px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .msg { margin-top:12px; padding:8px 10px; border-radius:4px; font-size:13px; display:none; }
+  .msg.err { display:block; background:#FBEAEA; color:#8A1F1F; }
+  .msg.ok { display:block; background:var(--gold-soft); color:#5A3E0B; }
+  .note { padding:12px 0; border-bottom:1px solid var(--line); }
+  .note:last-child { border-bottom:0; }
+  .note .d { color:var(--gold-dark); font-weight:700; font-size:13px; }
+  .note .t { font-weight:700; }
+  .note .b { white-space:pre-wrap; margin-top:2px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; background:var(--gold-soft); padding:6px 8px; border-bottom:1px solid var(--line); }
+  td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; }
+  .tag.pending { background:var(--gold); }
+  .tag.approved { background:#E3EFD9; color:#2F5A17; }
+  .tag.rejected { background:#E9E4DA; color:var(--muted); }
+  .hide { display:none !important; }
+  footer { background:#2B2110; color:#CFC4AE; font-size:13px; }
+  footer .wrap { padding:14px 20px; }
+  @media (max-width:640px) { .row2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">Member Area · Sunningdale CHS Ltd - Lodha Belmondo</div></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Sunningdale logo"><span><b>Sunningdale CHS Ltd</b><small>Lodha Belmondo</small></span></a>
+    <div>
+      <a class="btn btn-line" href="index.html">Home</a>
+      <button class="btn btn-dark hide" id="btnLogout">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- setup notice (shown until Firebase config is filled) -->
+  <div class="box hide" id="vSetup">
+    <h1>Member area is being set up</h1>
+    <p class="muted">Please check back soon.</p>
+  </div>
+
+  <!-- login / sign up -->
+  <div class="auth hide" id="vAuth">
+    <h1>Member Area</h1>
+    <p class="muted">Sign up with your flat details. Access is given after the Society approves your request.</p>
+    <div class="box">
+      <div class="tabs"><button id="tLogin" class="on">Log in</button><button id="tSignup">Sign up</button></div>
+
+      <form id="fLogin">
+        <label>Email</label><input type="email" id="lEmail" required autocomplete="email">
+        <label>Password</label><input type="password" id="lPass" required autocomplete="current-password">
+        <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
+          <button class="btn btn-dark" type="submit">Log in</button>
+          <a href="#" id="aReset" class="muted" style="font-size:13px">Forgot password?</a>
+        </div>
+      </form>
+
+      <form id="fSignup" class="hide">
+        <label>Full name</label><input id="sName" required maxlength="80" autocomplete="name">
+        <div class="row2">
+          <div><label>Tower</label><select id="sTower" required><option value="">Select</option><option>29</option><option>30</option></select></div>
+          <div><label>Flat no.</label><input id="sFlat" required maxlength="10" placeholder="e.g. 1104"></div>
+        </div>
+        <label>Owner or tenant</label>
+        <select id="sType" required><option value="">Select</option><option>Owner</option><option>Tenant</option><option>Authorised occupant</option></select>
+        <label>Email</label><input type="email" id="sEmail" required autocomplete="email">
+        <label>Password (min 8 characters)</label><input type="password" id="sPass" required minlength="8" autocomplete="new-password">
+        <p class="muted" style="font-size:12px;margin:10px 0 0">Your name, tower, flat and email are used only to verify membership. They are visible to Society administrators only.</p>
+        <div style="margin-top:12px"><button class="btn btn-dark" type="submit">Request access</button></div>
+      </form>
+
+      <div class="msg" id="mAuth"></div>
+    </div>
+  </div>
+
+  <!-- pending -->
+  <div class="box hide" id="vPending">
+    <h1>Request received</h1>
+    <p>Your access request is waiting for approval by the Society. You will be able to see member notices after approval.</p>
+    <p class="muted" id="pInfo"></p>
+  </div>
+
+  <!-- rejected -->
+  <div class="box hide" id="vRejected">
+    <h1>Access not approved</h1>
+    <p>Your request was not approved. Please contact the Society office.</p>
+  </div>
+
+  <!-- member -->
+  <div class="hide" id="vMember">
+    <h1>Member Notices</h1>
+    <p class="muted" id="hello"></p>
+    <div class="box" id="notices"><p class="muted">Loading…</p></div>
+  </div>
+
+  <!-- admin -->
+  <div class="hide" id="vAdmin">
+    <h2>Admin · Access requests</h2>
+    <div class="box">
+      <table><thead><tr><th>Name</th><th>Tower / Flat</th><th>Type</th><th>Email</th><th>Status</th><th></th></tr></thead><tbody id="reqs"></tbody></table>
+    </div>
+    <h2>Admin · Post a member notice</h2>
+    <form class="box" id="fNotice">
+      <div class="row2">
+        <div><label>Date</label><input type="date" id="nDate" required></div>
+        <div><label>Title</label><input id="nTitle" required maxlength="120"></div>
+      </div>
+      <label>Details</label><textarea id="nBody" required></textarea>
+      <div style="margin-top:12px"><button class="btn btn-dark" type="submit">Post notice</button></div>
+      <div class="msg" id="mNotice"></div>
+    </form>
+  </div>
+
+</main>
+
+<footer><div class="wrap">Sunningdale CHS Ltd · Lodha Belmondo, Gahunje, Pune</div></footer>
+
+<script type="module">
+// ---- Firebase web config: paste from Firebase console > Project settings > Your apps ----
+const firebaseConfig = {
+  apiKey: "AIzaSyClpsydOjlXkNsAfOy-_kIbEQTuYXUYNUY",
+  authDomain: "sunningdale-lodha.firebaseapp.com",
+  projectId: "sunningdale-lodha",
+  appId: "1:645684269010:web:d198f5f3a307303c07020b"
+};
+// ----------------------------------------------------------------------------------------
+
+const $ = id => document.getElementById(id);
+const views = ['vSetup','vAuth','vPending','vRejected','vMember','vAdmin'];
+function show(...ids){ views.forEach(v => $(v).classList.toggle('hide', !ids.includes(v))); }
+function say(el, text, ok){ el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+if (!firebaseConfig.apiKey) { show('vSetup'); }
+else {
+  const V = '10.12.2';
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const A = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const F = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const app = initializeApp(firebaseConfig);
+  const auth = A.getAuth(app);
+  const db = F.getFirestore(app);
+
+  // tabs
+  $('tLogin').onclick = () => { $('tLogin').classList.add('on'); $('tSignup').classList.remove('on'); $('fLogin').classList.remove('hide'); $('fSignup').classList.add('hide'); $('mAuth').className='msg'; };
+  $('tSignup').onclick = () => { $('tSignup').classList.add('on'); $('tLogin').classList.remove('on'); $('fSignup').classList.remove('hide'); $('fLogin').classList.add('hide'); $('mAuth').className='msg'; };
+
+  $('fLogin').onsubmit = async e => {
+    e.preventDefault();
+    try { await A.signInWithEmailAndPassword(auth, $('lEmail').value.trim(), $('lPass').value); }
+    catch (err) { say($('mAuth'), 'Login failed. Check your email and password.'); }
+  };
+  $('aReset').onclick = async e => {
+    e.preventDefault();
+    const em = $('lEmail').value.trim();
+    if (!em) return say($('mAuth'), 'Enter your email first.');
+    try { await A.sendPasswordResetEmail(auth, em); say($('mAuth'), 'Password reset email sent.', true); }
+    catch { say($('mAuth'), 'Could not send reset email.'); }
+  };
+
+  $('fSignup').onsubmit = async e => {
+    e.preventDefault();
+    const flat = $('sFlat').value.trim();
+    if (!/^[0-9A-Za-z-]{1,10}$/.test(flat)) return say($('mAuth'), 'Flat no. should be like 1104.');
+    try {
+      const cred = await A.createUserWithEmailAndPassword(auth, $('sEmail').value.trim(), $('sPass').value);
+      await F.setDoc(F.doc(db, 'members', cred.user.uid), {
+        name: $('sName').value.trim(), tower: $('sTower').value, flat, type: $('sType').value,
+        email: cred.user.email, status: 'pending', createdAt: F.serverTimestamp()
+      });
+      route(cred.user);
+    } catch (err) {
+      say($('mAuth'), err.code === 'auth/email-already-in-use' ? 'This email is already registered. Please log in.' : 'Sign up failed. Please try again.');
+    }
+  };
+
+  $('btnLogout').onclick = () => A.signOut(auth);
+
+  async function loadNotices(){
+    const snap = await F.getDocs(F.query(F.collection(db, 'memberNotices'), F.orderBy('date', 'desc')));
+    $('notices').innerHTML = snap.empty ? '<p class="muted">No notices yet.</p>' :
+      snap.docs.map(d => { const n = d.data(); return `<div class="note"><div class="d">${esc(n.date)}</div><div class="t">${esc(n.title)}</div><div class="b">${esc(n.body)}</div></div>`; }).join('');
+  }
+
+  async function loadRequests(){
+    const snap = await F.getDocs(F.query(F.collection(db, 'members'), F.orderBy('createdAt', 'desc')));
+    $('reqs').innerHTML = snap.docs.map(d => {
+      const m = d.data();
+      const act = m.status === 'pending'
+        ? `<button class="btn btn-dark" data-a="approved" data-id="${d.id}">Approve</button> <button class="btn btn-line" data-a="rejected" data-id="${d.id}">Reject</button>`
+        : `<button class="btn btn-line" data-a="${m.status==='approved'?'rejected':'approved'}" data-id="${d.id}">${m.status==='approved'?'Revoke':'Approve'}</button>`;
+      return `<tr><td>${esc(m.name)}</td><td>T${esc(m.tower)} / ${esc(m.flat)}</td><td>${esc(m.type)}</td><td>${esc(m.email)}</td><td><span class="tag ${esc(m.status)}">${esc(m.status)}</span></td><td>${act}</td></tr>`;
+    }).join('') || '<tr><td colspan="6" class="muted">No requests.</td></tr>';
+    $('reqs').querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      await F.updateDoc(F.doc(db, 'members', b.dataset.id), { status: b.dataset.a, reviewedAt: F.serverTimestamp() });
+      loadRequests();
+    });
+  }
+
+  $('fNotice').onsubmit = async e => {
+    e.preventDefault();
+    try {
+      await F.addDoc(F.collection(db, 'memberNotices'), { date: $('nDate').value.replaceAll('-', '.'), title: $('nTitle').value.trim(), body: $('nBody').value.trim(), postedAt: F.serverTimestamp() });
+      $('fNotice').reset(); say($('mNotice'), 'Notice posted.', true); loadNotices();
+    } catch { say($('mNotice'), 'Could not post notice.'); }
+  };
+
+  async function route(user){
+    $('btnLogout').classList.toggle('hide', !user);
+    if (!user) return show('vAuth');
+    const isAdmin = (await F.getDoc(F.doc(db, 'admins', user.uid))).exists();
+    const me = await F.getDoc(F.doc(db, 'members', user.uid));
+    const status = isAdmin ? 'approved' : (me.exists() ? me.data().status : 'pending');
+    if (status === 'approved') {
+      show(...(isAdmin ? ['vMember','vAdmin'] : ['vMember']));
+      $('hello').textContent = me.exists() ? `Logged in as ${me.data().name} · Tower ${me.data().tower} / ${me.data().flat}` : `Logged in as ${user.email} (admin)`;
+      loadNotices(); if (isAdmin) loadRequests();
+    } else if (status === 'rejected') { show('vRejected'); }
+    else { show('vPending'); $('pInfo').textContent = me.exists() ? `${me.data().name} · Tower ${me.data().tower} / ${me.data().flat} · ${user.email}` : user.email; }
+  }
+  A.onAuthStateChanged(auth, route);
+}
+</script>
+</body>
+</html>
